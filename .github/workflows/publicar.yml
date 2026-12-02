@@ -1,0 +1,21 @@
+# Publica como descarga «latest» el instalador que se sube a la carpeta subir/.
+name: Publicar instalador de Windows
+on:
+  push:
+    paths: ["subir/**"]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: windows-97
+          name: KLK messenger 1.4.9 para Windows
+          body: |
+            Descarga **KLK-messenger-Setup.exe** y ábrelo para instalar KLK messenger en tu PC.
+            Si Windows dice "Windows protegió tu PC", pulsa **Más información → Ejecutar de todas formas**.
+          files: subir/KLK-messenger-Setup.exe
+          make_latest: true
